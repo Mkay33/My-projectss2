@@ -83,24 +83,6 @@ If an object is public:
 
 https://<bucket-name>.s3.<region>.amazonaws.com/<key>
 
-Download via AWS CLI:
-aws s3 cp s3://my-bucket/uploads/myfile.jpg .
-
-Generate a Pre-Signed URL (temporary access):
-import { S3Client, GetObjectCommand } from "@aws-sdk/client-s3";
-import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-
-const url = await getSignedUrl(
-  s3,
-  new GetObjectCommand({
-    Bucket: "my-bucket",
-    Key: "uploads/myfile.jpg",
-  }),
-  { expiresIn: 3600 }
-);
-
-console.log(url); // valid for 1 hour
-
 🔁 4. Understanding S3 Versioning
 
 Versioning allows S3 to keep multiple versions of the same object instead of replacing it.
